@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:EduTSAdmin.ViewModels"
+             x:Class="EduTSAdmin.Views.Pages.BackupPage"
+             x:DataType="vm:BackupViewModel">
+
+    <DockPanel Margin="16">
+
+        <!-- ── Toolbar ─────────────────────────────────────────────────────── -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal"
+                    Spacing="8" Margin="0,0,0,12">
+
+            <TextBlock Text="{DynamicResource Backup_DatabaseLabel}"
+                       VerticalAlignment="Center" Opacity="0.7" />
+            <TextBox Text="{Binding DatabaseName}" Width="160"
+                     Watermark="EduDB" VerticalAlignment="Center" />
+
+            <Separator Width="1" Margin="4,0" />
+
+            <Button Content="{DynamicResource Backup_BtnCreate}"
+                    Command="{Binding CreateBackupCommand}"
+                    Classes="accent" />
+
+            <Button Content="{DynamicResource Backup_BtnDelete}"
+                    Command="{Binding DeleteBackupCommand}"
+                    Classes="danger" />
+
+            <Button Content="{DynamicResource Backup_BtnRestore}"
+                    Command="{Binding RestoreBackupCommand}" />
+
+            <Button Content="{DynamicResource Backup_BtnRefresh}"
+                    Command="{Binding RefreshCommand}" />
+
+            <ProgressBar IsIndeterminate="True" Width="24" Height="24"
+                         IsVisible="{Binding IsBusy}" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <!-- ── Status bar ──────────────────────────────────────────────────── -->
+        <Border DockPanel.Dock="Bottom" Margin="0,8,0,0" Padding="8,4"
+                CornerRadius="4"
+                Background="#22FF6600" IsVisible="{Binding HasError}">
+            <TextBlock Text="{Binding StatusMessage}" Foreground="#FFCC4400"
+                       TextWrapping="Wrap" />
+        </Border>
+
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusMessage}"
+                   IsVisible="{Binding !HasError}"
+                   Opacity="0.55" Margin="0,6,0,0" />
+
+        <!-- ── Backup list ──────────────────────────────────────────────────── -->
+        <!--
+            DataGrid displays the list of discovered .bak files.
+            SelectedItem is two-way bound so Delete/Restore know which row is active.
+            IsReadOnly prevents accidental in-grid edits.
+        -->
+        <DataGrid ItemsSource="{Binding Backups}"
+                  SelectedItem="{Binding SelectedBackup}"
+                  IsReadOnly="True"
+                  AutoGenerateColumns="False"
+                  GridLinesVisibility="Horizontal"
+                  CanUserResizeColumns="True"
+                  CanUserSortColumns="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{DynamicResource Backup_ColName}"
+                                    Binding="{Binding Name}"
+                                    Width="*" />
+                <DataGridTextColumn Header="{DynamicResource Backup_ColDate}"
+                                    Binding="{Binding CreatedAtLocal, StringFormat=\{0:yyyy-MM-dd  HH:mm:ss\}}"
+                                    Width="180" />
+                <DataGridTextColumn Header="{DynamicResource Backup_ColSize}"
+                                    Binding="{Binding SizeMbFormatted}"
+                                    Width="110" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </DockPanel>
+</UserControl>

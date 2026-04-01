@@ -1,0 +1,71 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:EduTSAdmin.ViewModels"
+        x:Class="EduTSAdmin.Views.LoginView"
+        x:DataType="vm:LoginViewModel"
+        Title="{DynamicResource App_Subtitle}"
+        Width="480" 
+		SizeToContent="Height"
+        MinWidth="400" MinHeight="300"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        >
+
+    <Grid RowDefinitions="Auto,Auto,Auto" Margin="40">
+
+        <!-- ── Header ───────────────────────────────────────────────── -->
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,24">
+            <TextBlock Text="{DynamicResource App_Subtitle}"
+                       FontSize="26" FontWeight="Bold"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="{DynamicResource Login_Subtitle}"
+                       FontSize="13" Opacity="0.6"
+                       HorizontalAlignment="Center" />
+        </StackPanel>
+
+        <!-- ── Form ─────────────────────────────────────────────────── -->
+        <StackPanel Grid.Row="1" Spacing="12">
+
+            <TextBlock Text="{DynamicResource Login_ConnectionString}" FontWeight="SemiBold" />
+            <TextBox Text="{Binding ConnectionString}"
+                     Watermark="Server=.\SQLEXPRESS;Database=DB Name;Trusted_Connection=True;..."
+                     x:Name="ConnectionStringBox" />
+
+            <!--
+                Password field — the actual password value is retrieved from
+                PasswordBox.Password in code-behind and injected via LoginViewModel.PasswordProvider.
+                This prevents the password from ever entering the observable ViewModel state.
+            -->
+            <TextBlock Text="{DynamicResource Login_Password}" FontWeight="SemiBold" />
+            <TextBox x:Name="PasswordBox"
+                     PasswordChar="●"
+                     Watermark="{DynamicResource Login_PasswordHint}" />
+
+            <!-- Status / error message -->
+            <Border Background="White" CornerRadius="4" Padding="8"
+                    IsVisible="{Binding HasError}">
+                <TextBlock Text="{Binding StatusMessage}" Foreground="#FFCC4444"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <TextBlock Text="{Binding StatusMessage}"
+                       IsVisible="{Binding !HasError}"
+                       Opacity="0.6" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- ── Footer buttons ────────────────────────────────────────── -->
+        <StackPanel Grid.Row="2" Orientation="Vertical"
+                    HorizontalAlignment="Center" Spacing="12" Margin="0,10,0,0">
+
+            <Button Content="{DynamicResource Login_Connect}"
+                    Command="{Binding LoginCommand}"
+                    Classes="accent"
+					HorizontalAlignment="Center"
+                    HorizontalContentAlignment="Center"
+                    Width="140" />
+
+            <ProgressBar IsIndeterminate="True" Width="24" Height="24" HorizontalAlignment="Center"
+                         IsVisible="{Binding IsBusy}" />
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,92 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:EduTSAdmin.ViewModels"
+        x:Class="EduTSAdmin.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="EduTSAdmin"
+        Width="1100" Height="700"
+        MinWidth="800" MinHeight="500"
+        WindowStartupLocation="CenterScreen"
+        >
+
+    <!--
+        Shell layout: fixed sidebar (220px) + content area (*)
+        The sidebar hosts the navigation ListBox; the content area
+        displays the active page via TransitioningContentControl.
+    -->
+    <Grid ColumnDefinitions="220,*">
+
+        <!-- ══════════════════════ SIDEBAR ══════════════════════════════════ -->
+        <Border Grid.Column="0" Classes="sidebar">
+            <DockPanel>
+
+                <!-- App logo / branding -->
+                <StackPanel DockPanel.Dock="Top" Margin="16,20,16,12" Spacing="4">
+                    <TextBlock Text="EduTSAdmin"
+                               FontSize="18" FontWeight="Bold"
+                               HorizontalAlignment="Left" />
+                    <TextBlock Text="{DynamicResource App_Subtitle}"
+                               FontSize="11" Opacity="0.55"
+                               HorizontalAlignment="Left" />
+                </StackPanel>
+
+                <Separator DockPanel.Dock="Top" Margin="12,0" />
+
+                <!--
+                    Navigation items.
+                    SelectedItem is two-way bound — selecting an item updates
+                    MainWindowViewModel.SelectedItem → CurrentPage changes.
+                -->
+                <ListBox DockPanel.Dock="Top"
+                         ItemsSource="{Binding NavigationItems}"
+                         SelectedItem="{Binding SelectedItem}"
+                         Classes="nav-list"
+                         Margin="8,8,8,0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="vm:NavigationEntry">
+                            <StackPanel Orientation="Horizontal" Spacing="10" Margin="4,6">
+                                <!-- SVG icon (Material Design path data) -->
+                                <PathIcon Data="{Binding IconData}" Width="20" Height="20" />
+                                <!-- Localized page title resolved via DynamicResource -->
+                                <TextBlock Text="{DynamicResource {Binding TitleKey}}"
+                                           VerticalAlignment="Center"
+                                           FontSize="13" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- Version label pinned to sidebar bottom -->
+                <TextBlock DockPanel.Dock="Bottom"
+                           Text="v1.0.0" Opacity="0.35"
+                           FontSize="11"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,12" />
+            </DockPanel>
+        </Border>
+
+        <!-- ══════════════════════ CONTENT AREA ═════════════════════════════ -->
+        <Grid Grid.Column="1" RowDefinitions="Auto,*">
+
+            <!-- Page title bar -->
+            <Border Grid.Row="0" Classes="page-title-bar">
+                <TextBlock Text="{DynamicResource {Binding CurrentPage.TitleKey}}"
+                           FontSize="16" FontWeight="SemiBold"
+                           VerticalAlignment="Center"
+                           Margin="16,0" />
+            </Border>
+
+            <!--
+                TransitioningContentControl animates page switches.
+                Avalonia resolves the correct View for each ViewModel type
+                using the DataTemplates declared in App.axaml.
+            -->
+            <TransitioningContentControl Grid.Row="1"
+                                         Content="{Binding CurrentPage}">
+                <TransitioningContentControl.PageTransition>
+                    <CrossFade Duration="0:0:0.15" />
+                </TransitioningContentControl.PageTransition>
+            </TransitioningContentControl>
+        </Grid>
+    </Grid>
+</Window>

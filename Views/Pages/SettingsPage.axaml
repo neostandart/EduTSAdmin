@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:EduTSAdmin.ViewModels"
+             x:Class="EduTSAdmin.Views.Pages.SettingsPage"
+             x:DataType="vm:SettingsViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="24" Spacing="20" MaxWidth="600">
+
+            <!-- ── Connection ───────────────────────────────────────────────── -->
+            <TextBlock Text="{DynamicResource Settings_SectionConnection}"
+                       FontSize="15" FontWeight="SemiBold" />
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="{DynamicResource Settings_ConnectionString}" Opacity="0.7" />
+                <TextBox Text="{Binding ConnectionString}"
+                         AcceptsReturn="False"
+                         Watermark="Server=.\SQLEXPRESS;Database=EduDB;Trusted_Connection=True;..." />
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="{DynamicResource Settings_BackupDirectory}" Opacity="0.7" />
+                <TextBox Text="{Binding BackupDirectory}"
+                         Watermark="C:\Backups\EduTSAdmin" />
+            </StackPanel>
+
+            <Button Content="{DynamicResource Settings_BtnTestConnection}"
+                    Command="{Binding TestConnectionCommand}"
+                    HorizontalAlignment="Left" />
+
+            <Separator />
+
+            <!-- ── UI Preferences ────────────────────────────────────────────── -->
+            <TextBlock Text="{DynamicResource Settings_SectionInterface}"
+                       FontSize="15" FontWeight="SemiBold" />
+
+            <Grid ColumnDefinitions="Auto,16,*" RowDefinitions="Auto,12,Auto">
+
+                <TextBlock Grid.Row="0" Grid.Column="0"
+                           Text="{DynamicResource Settings_Language}"
+                           VerticalAlignment="Center" />
+                <!--
+                    Language selector: bound to SettingsViewModel.AvailableLanguages.
+                    The actual language switch happens on Save (not on selection change)
+                    to prevent jarring mid-edit redraws.
+                -->
+                <ComboBox Grid.Row="0" Grid.Column="2"
+                          ItemsSource="{Binding AvailableLanguages}"
+                          SelectedItem="{Binding SelectedLanguage}"
+                          HorizontalAlignment="Left" Width="160" />
+
+                <TextBlock Grid.Row="2" Grid.Column="0"
+                           Text="{DynamicResource Settings_Theme}"
+                           VerticalAlignment="Center" />
+                <ComboBox Grid.Row="2" Grid.Column="2"
+                          ItemsSource="{Binding AvailableThemes}"
+                          SelectedItem="{Binding SelectedTheme}"
+                          HorizontalAlignment="Left" Width="160" />
+            </Grid>
+
+            <Separator />
+
+            <!-- ── Status & Actions ──────────────────────────────────────────── -->
+            <Border Background="#33FF4444" CornerRadius="4" Padding="8"
+                    IsVisible="{Binding HasError}">
+                <TextBlock Text="{Binding StatusMessage}" Foreground="#FFCC4444"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <TextBlock Text="{Binding StatusMessage}"
+                       IsVisible="{Binding !HasError}"
+                       Opacity="0.6" TextWrapping="Wrap" />
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="{DynamicResource Settings_BtnSave}"
+                        Command="{Binding SaveCommand}"
+                        Classes="accent" />
+                <Button Content="{DynamicResource Settings_BtnReset}"
+                        Command="{Binding ResetCommand}" />
+                <ProgressBar IsIndeterminate="True" Width="24" Height="24"
+                             IsVisible="{Binding IsBusy}" VerticalAlignment="Center" />
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

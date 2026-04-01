@@ -1,0 +1,55 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+      Russian localization strings.
+      All UI text that needs translation is defined here as x:String resources.
+      Reference in AXAML via: {DynamicResource KeyName}
+      The active dictionary is swapped at runtime by App.ApplyLanguage().
+    -->
+
+    <!-- Application -->
+    <x:String x:Key="App_Subtitle">УТС Админ</x:String>
+
+    <!-- Login -->
+    <x:String x:Key="Login_Subtitle">Вход в систему</x:String>
+    <x:String x:Key="Login_ConnectionString">Строка подключения</x:String>
+    <x:String x:Key="Login_Password">Пароль</x:String>
+    <x:String x:Key="Login_PasswordHint">Только для SQL-аутентификации</x:String>
+    <x:String x:Key="Login_Connect">Подключиться</x:String>
+
+    <!-- Navigation -->
+    <x:String x:Key="Nav_Backup">Резервные копии</x:String>
+    <x:String x:Key="Nav_SqlQuery">SQL-запросы</x:String>
+    <x:String x:Key="Nav_Settings">Настройки</x:String>
+    <x:String x:Key="Nav_Demo">Демо-страница</x:String>
+
+    <!-- Backup page -->
+    <x:String x:Key="Backup_DatabaseLabel">База данных:</x:String>
+    <x:String x:Key="Backup_BtnCreate">Создать копию</x:String>
+    <x:String x:Key="Backup_BtnDelete">Удалить</x:String>
+    <x:String x:Key="Backup_BtnRestore">Восстановить</x:String>
+    <x:String x:Key="Backup_BtnRefresh">Обновить список</x:String>
+    <x:String x:Key="Backup_ColName">Имя файла</x:String>
+    <x:String x:Key="Backup_ColDate">Дата и время</x:String>
+    <x:String x:Key="Backup_ColSize">Размер</x:String>
+
+    <!-- SQL Query page -->
+    <x:String x:Key="Sql_BtnExecute">Выполнить</x:String>
+    <x:String x:Key="Sql_BtnClear">Очистить</x:String>
+    <x:String x:Key="Sql_NoResults">Нет результатов для отображения</x:String>
+
+    <!-- Settings page -->
+    <x:String x:Key="Settings_SectionConnection">Подключение к серверу</x:String>
+    <x:String x:Key="Settings_ConnectionString">Строка подключения (ADO.NET)</x:String>
+    <x:String x:Key="Settings_BackupDirectory">Папка резервных копий</x:String>
+    <x:String x:Key="Settings_BtnTestConnection">Проверить подключение</x:String>
+    <x:String x:Key="Settings_SectionInterface">Интерфейс</x:String>
+    <x:String x:Key="Settings_Language">Язык интерфейса</x:String>
+    <x:String x:Key="Settings_Theme">Тема оформления</x:String>
+    <x:String x:Key="Settings_BtnSave">Сохранить</x:String>
+    <x:String x:Key="Settings_BtnReset">Сбросить</x:String>
+
+    <!-- Demo page -->
+    <x:String x:Key="Demo_Title">Демо-страница</x:String>
+
+</ResourceDictionary>

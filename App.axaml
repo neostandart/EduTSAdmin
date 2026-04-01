@@ -1,0 +1,45 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:EduTSAdmin.ViewModels"
+             xmlns:pages="using:EduTSAdmin.Views.Pages"
+             x:Class="EduTSAdmin.App">
+
+    <Application.Styles>
+        <!--
+            Fluent Design theme — supports Light and Dark variant switching at runtime.
+            The active variant is set via Application.RequestedThemeVariant in App.axaml.cs.
+        -->
+        <FluentTheme />
+
+        <!--
+            DataGrid requires its own theme stylesheet in addition to the main theme.
+            The avares:// URI scheme resolves embedded Avalonia resources by assembly name.
+        -->
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+
+        <!-- Application-wide custom style overrides (sidebar, status bar, etc.) -->
+        <StyleInclude Source="avares://EduTSAdmin/Assets/Styles/AppStyles.axaml" />
+    </Application.Styles>
+
+    <!--
+        DataTemplates map ViewModel types → View (UserControl) types.
+        When a ContentControl's Content is set to one of these ViewModel instances,
+        Avalonia automatically instantiates and displays the corresponding view.
+        Add a new DataTemplate here whenever a new page is created.
+    -->
+    <Application.DataTemplates>
+        <DataTemplate DataType="vm:BackupViewModel">
+            <pages:BackupPage />
+        </DataTemplate>
+        <DataTemplate DataType="vm:SqlQueryViewModel">
+            <pages:SqlQueryPage />
+        </DataTemplate>
+        <DataTemplate DataType="vm:SettingsViewModel">
+            <pages:SettingsPage />
+        </DataTemplate>
+        <DataTemplate DataType="vm:DemoViewModel">
+            <pages:DemoPage />
+        </DataTemplate>
+    </Application.DataTemplates>
+
+</Application>

@@ -1,0 +1,54 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+      English (US) localization strings.
+      Mirror every key defined in ru.axaml — missing keys will cause
+      {DynamicResource} to resolve to an empty value at runtime.
+    -->
+
+    <!-- Application -->
+    <x:String x:Key="App_Subtitle">ETS Admin</x:String>
+
+    <!-- Login -->
+    <x:String x:Key="Login_Subtitle">Sign In</x:String>
+    <x:String x:Key="Login_ConnectionString">Connection String</x:String>
+    <x:String x:Key="Login_Password">Password</x:String>
+    <x:String x:Key="Login_PasswordHint">For SQL authentication only</x:String>
+    <x:String x:Key="Login_Connect">Connect</x:String>
+
+    <!-- Navigation -->
+    <x:String x:Key="Nav_Backup">Backup Management</x:String>
+    <x:String x:Key="Nav_SqlQuery">SQL Query</x:String>
+    <x:String x:Key="Nav_Settings">Settings</x:String>
+    <x:String x:Key="Nav_Demo">Demo Page</x:String>
+
+    <!-- Backup page -->
+    <x:String x:Key="Backup_DatabaseLabel">Database:</x:String>
+    <x:String x:Key="Backup_BtnCreate">Create Backup</x:String>
+    <x:String x:Key="Backup_BtnDelete">Delete</x:String>
+    <x:String x:Key="Backup_BtnRestore">Restore</x:String>
+    <x:String x:Key="Backup_BtnRefresh">Refresh List</x:String>
+    <x:String x:Key="Backup_ColName">File Name</x:String>
+    <x:String x:Key="Backup_ColDate">Date &amp; Time</x:String>
+    <x:String x:Key="Backup_ColSize">Size</x:String>
+
+    <!-- SQL Query page -->
+    <x:String x:Key="Sql_BtnExecute">Execute</x:String>
+    <x:String x:Key="Sql_BtnClear">Clear</x:String>
+    <x:String x:Key="Sql_NoResults">No results to display</x:String>
+
+    <!-- Settings page -->
+    <x:String x:Key="Settings_SectionConnection">Server Connection</x:String>
+    <x:String x:Key="Settings_ConnectionString">Connection String (ADO.NET)</x:String>
+    <x:String x:Key="Settings_BackupDirectory">Backup Directory</x:String>
+    <x:String x:Key="Settings_BtnTestConnection">Test Connection</x:String>
+    <x:String x:Key="Settings_SectionInterface">Interface</x:String>
+    <x:String x:Key="Settings_Language">Language</x:String>
+    <x:String x:Key="Settings_Theme">Theme</x:String>
+    <x:String x:Key="Settings_BtnSave">Save</x:String>
+    <x:String x:Key="Settings_BtnReset">Reset</x:String>
+
+    <!-- Demo page -->
+    <x:String x:Key="Demo_Title">Demo Page</x:String>
+
+</ResourceDictionary>

@@ -1,0 +1,98 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:vm="using:EduTSAdmin.ViewModels"
+			 x:Class="EduTSAdmin.Views.Pages.SqlQueryPage"
+			 x:DataType="vm:SqlQueryViewModel">
+
+	<!--
+	Layout: a vertical GridSplitter divides the page into two resizable panels:
+	• Top panel  — SQL input area + Execute / Clear buttons
+	• Bottom panel — Results: DataGrid for SELECT, TextBlock for DML/errors
+	-->
+	<Grid RowDefinitions="*,Auto,*" Margin="16">
+
+		<!-- ══════════════════════ TOP: SQL INPUT ═══════════════════════════ -->
+		<DockPanel Grid.Row="0">
+
+			<!-- Toolbar above the SQL editor -->
+			<StackPanel DockPanel.Dock="Top"
+						Orientation="Horizontal" Spacing="8"
+						Margin="0,0,0,8">
+				<Button Content="{DynamicResource Sql_BtnExecute}"
+						Command="{Binding ExecuteQueryCommand}"
+						Classes="accent" />
+				<Button Content="{DynamicResource Sql_BtnClear}"
+						Command="{Binding ClearQueryCommand}" />
+				<ProgressBar IsIndeterminate="True"
+							 Width="24" Height="24"
+							 IsVisible="{Binding IsBusy}"
+							 VerticalAlignment="Center" />
+				<TextBlock Text="{Binding ElapsedInfo}"
+						   VerticalAlignment="Center"
+						   Opacity="0.55" FontSize="12" />
+			</StackPanel>
+
+			<!--
+			SQL input box.
+			AcceptsReturn="True" enables multi-line editing (Tab inserts spaces).
+			FontFamily="Cascadia Code, Consolas, Courier New, monospace" gives
+			a code-editor feel — falls back gracefully if a font is not installed.
+			-->
+			<TextBox Text="{Binding QueryText}"
+					 AcceptsReturn="True"
+					 AcceptsTab="True"
+					 FontFamily="Cascadia Code,Consolas,Courier New,monospace"
+					 FontSize="13"
+					 TextWrapping="NoWrap"
+					 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+					 ScrollViewer.VerticalScrollBarVisibility="Auto"
+					 Watermark="Enter SQL query here…" />
+		</DockPanel>
+
+		<!-- ══════════════════════ SPLITTER ═════════════════════════════════ -->
+		<!--
+		GridSplitter lets the user resize the input and result areas.
+		ResizeDirection="Rows" means the splitter moves vertically.
+		-->
+
+<GridSplitter Grid.Row="1" ResizeDirection="Rows" Height="6" HorizontalAlignment="Stretch" Cursor="SizeWestEast" Margin="0,2"/>
+
+		<!-- ══════════════════════ BOTTOM: RESULTS ══════════════════════════ -->
+		<DockPanel Grid.Row="2" LastChildFill="True" >
+
+			<!-- Status / error message above the result area -->
+			<Border DockPanel.Dock="Top"
+					Margin="0,0,0,8" Padding="8,4"
+					CornerRadius="4"
+					IsVisible="{Binding HasError}"
+					Background="#22FF4444">
+				<TextBlock Text="{Binding ResultMessage}"
+						   Foreground="#FFCC4444" TextWrapping="Wrap" />
+			</Border>
+
+			<TextBlock DockPanel.Dock="Top"
+					   Text="{Binding ResultMessage}"
+					   IsVisible="{Binding !HasError}"
+					   Opacity="0.55" FontSize="12"
+					   Margin="0,0,0,6" />
+
+			<!-- Shown when there is no tabular result (DML, error, empty query) -->
+			<TextBlock IsVisible="{Binding !HasTableResult}"
+					   Text="{DynamicResource Sql_NoResults}"
+					   Opacity="0.4"
+					   HorizontalAlignment="Center"
+					   VerticalAlignment="Center" 
+					   DockPanel.Dock="Top"/>
+			
+			<DataGrid x:Name="ResultDG" IsVisible="{Binding HasTableResult}"
+					  ItemsSource="{Binding ResultView}"
+					  AutoGenerateColumns="False"
+					  IsReadOnly="True"
+					  GridLinesVisibility="All"
+					  CanUserResizeColumns="True"
+					  CanUserSortColumns="True" 
+					  />
+		</DockPanel>
+	</Grid>
+
+</UserControl>
